@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Ilya Pyatikhatko — Portfolio
 
-## Getting Started
+A Next.js portfolio and recruiter-friendly visual CV, based on `public/Ilya_Pyatikhatko_CV.pdf`.
 
-First, run the development server:
+## Development
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+```sh
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Production
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Set `NEXT_PUBLIC_SITE_URL` to your public origin before building (for example, your own `https://` domain). On Vercel, `VERCEL_PROJECT_PRODUCTION_URL` is used automatically when the explicit value is absent. This enables absolute canonical URLs, sitemap entries and social image URLs. The domain must be an origin without a path. See `.env.example`.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+```sh
+pnpm build
+pnpm start
+```
 
-## Learn More
+Do not build while the development server is running: both use `.next`. Stop development first, or preview the finished build with `pnpm start --port 3002`.
 
-To learn more about Next.js, take a look at the following resources:
+## Content and routes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `/`: professional overview, selected engineering work and contact actions.
+- `/cv`: complete HTML CV, achievement jump navigation, animated experience timeline, keyword emphasis, education, PDF download and print styles.
+- `/Ilya_Pyatikhatko_CV.pdf`: the original, current downloadable CV.
+- `/robots.txt`, `/sitemap.xml`: crawler configuration and canonical routes. Sitemap entries require a configured production origin.
+- `/llms.txt`, `/llm.txt`: plain-text profile and source discovery for language-model tools.
+- `/socials`: permanent redirect to the home contact section.
+- The previous PDF URL redirects permanently to the updated document.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+`src/lib/profile.ts` owns shared profile, experience and expertise data. Keep it synchronized with the source PDF. Contact actions use email, Telegram (`https://t.me/ep1s0de`) and GitHub; there is no message-collection backend.
 
-## Deploy on Vercel
+`PRODUCT.md` records the brief and verified content constraints. `DESIGN.md` records the visual system. `docs/cv-source.txt` preserves the extracted source for future content updates. Existing legacy components remain in the repository for reference but are not used by the new routes.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Accessibility and motion
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Semantic HTML and server-rendered CV content, a skip link, visible focus indicators, mobile menu keyboard management, native anchor links, reduced-motion handling and CV print styles. JavaScript enhances the timeline and reading navigation; the content is available without it.
