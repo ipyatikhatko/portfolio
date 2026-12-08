@@ -1,12 +1,16 @@
 "use client";
-import { useEffect } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 export default function PageMotion() {
   const path = usePathname();
-  useEffect(() => {
+  const entered = useRef(false);
+  useLayoutEffect(() => {
     // Keep this page's root even after React detaches it during navigation.
     const root = document.querySelector("main");
     if (!root) return;
+    // Route snapshots handle the handoff; replaying the initial hero entrance flickers.
+    if (entered.current) root.querySelector(".hero[data-enter]")?.setAttribute("data-enter", "off");
+    entered.current = true;
 
     let disposed = false;
     let cleanup: (() => void) | undefined;

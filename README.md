@@ -4,6 +4,8 @@ A Next.js portfolio and recruiter-friendly visual CV, based on `public/Ilya_Pyat
 
 ## Development
 
+Use Node.js 26 and pnpm 10.34.9 (pinned in `package.json`).
+
 ```sh
 pnpm install
 pnpm dev
@@ -37,3 +39,7 @@ Do not build while the development server is running: both use `.next`. Stop dev
 ## Accessibility and motion
 
 Semantic HTML and server-rendered CV content, a skip link, visible focus indicators, mobile menu keyboard management, native anchor links, reduced-motion handling and CV print styles. JavaScript enhances the timeline and reading navigation; the content is available without it.
+
+Route navigation uses the native View Transition API through `next-view-transitions`. The persistent header stays steady while content crossfades. Unsupported browsers use standard Next.js navigation. Same-page anchors and reduced-motion navigation skip route snapshots. The adapter patch in `patches/` also prevents hash-only history changes from triggering snapshots; preserve it when updating the dependency.
+
+Run animation and navigation regression tests with `node --test tests/*.test.cjs`.

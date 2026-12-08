@@ -6,6 +6,7 @@ import Navbar from "@/components/navbar";
 import SiteFooter from "@/components/site-footer";
 import PageMotion from "@/components/page-motion";
 import { profile, siteUrl } from "@/lib/profile";
+import { ViewTransitions } from "next-view-transitions";
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-bricolage",
@@ -77,33 +78,35 @@ export default function RootLayout({
     ],
   };
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      data-type="service"
-      data-radius="soft"
-      data-buttons="solid"
-      className={`${display.variable} ${text.variable}`}
-    >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)" }} />
-      </head>
-      <body>
-        {/* service; cool-grey-cobalt; Bricolage Grotesque/Figtree; word hero; space rhythm; word-highlight moment. */}
-        <a className="skip-link" href="#main">
-          Skip to content
-        </a>
-        <Navbar />
-        {children}
-        <SiteFooter />
-        <PageMotion />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(person).replace(/</g, "\\u003c"),
-          }}
-        />
-      </body>
-    </html>
+    <ViewTransitions>
+      <html
+        lang="en"
+        suppressHydrationWarning
+        data-type="service"
+        data-radius="soft"
+        data-buttons="solid"
+        className={`${display.variable} ${text.variable}`}
+      >
+        <head>
+          <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)" }} />
+        </head>
+        <body>
+          {/* service; cool-grey-cobalt; Bricolage Grotesque/Figtree; word hero; space rhythm; word-highlight moment. */}
+          <a className="skip-link" href="#main">
+            Skip to content
+          </a>
+          <Navbar />
+          {children}
+          <SiteFooter />
+          <PageMotion />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(person).replace(/</g, "\\u003c"),
+            }}
+          />
+        </body>
+      </html>
+    </ViewTransitions>
   );
 }

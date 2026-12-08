@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/transition-link";
 export default function NotFound() {
   return (
     <main id="main" tabIndex={-1} className="not-found wrap">

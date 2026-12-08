@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/transition-link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -64,7 +64,8 @@ export default function Navbar() {
           aria-controls="main-nav"
           onClick={() => setOpen(!open)}
         >
-          {open ? <X size={22} /> : <Menu size={22} />}
+          <Menu size={22} className="menu-icon menu-icon-open" aria-hidden="true" />
+          <X size={22} className="menu-icon menu-icon-close" aria-hidden="true" />
         </button>
         <nav
           id="main-nav"

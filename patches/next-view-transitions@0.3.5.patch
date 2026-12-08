@@ -1,0 +1,15 @@
+diff --git a/dist/index.js b/dist/index.js
+index 41ba06885ed234bc14ef6790ae9f023e3ee4886e..bf4b0d59f0c411e1a612d925efd65c914de7b153 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -31,6 +31,10 @@ function useBrowserNativeTransitions() {
+             return ()=>{};
+         }
+         const onPopState = ()=>{
++            // Hash-only history changes keep native scrolling and avoid freezing the viewport.
++            if (window.location.pathname === currentPathname.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
++                return;
++            }
+             let pendingViewTransitionResolve;
+             const pendingViewTransition = new Promise((resolve)=>{
+                 pendingViewTransitionResolve = resolve;

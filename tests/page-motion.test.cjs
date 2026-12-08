@@ -20,7 +20,7 @@ function deferred() {
 }
 function setup({ imports, mounting } = {}) {
   let effect;
-  let current = { page: "outgoing" };
+  let current = { page: "outgoing", querySelector: () => null };
   const mounted = new Set();
   const destroyed = [];
   const moments = {
@@ -41,7 +41,10 @@ function setup({ imports, mounting } = {}) {
       documentElement: { dataset: {} },
     },
     require(id) {
-      if (id === "react") return { useEffect: (fn) => { effect = fn; } };
+      if (id === "react") return {
+        useLayoutEffect: (fn) => { effect = fn; },
+        useRef: (current) => ({ current }),
+      };
       if (id === "next/navigation") return { usePathname: () => "/" };
       if (id.includes("moments.js")) return imports ? imports.promise.then(() => moments) : moments;
       if (id.includes("motion.js")) return { init() {} };
@@ -51,7 +54,7 @@ function setup({ imports, mounting } = {}) {
   vm.runInNewContext(compiled, context);
   exports.default();
   return { start: () => effect(), mounted, destroyed, outgoing: current,
-    navigate() { current = { page: "incoming" }; }, };
+    navigate() { current = { page: "incoming", querySelector: () => null }; }, };
 }
 
 test("destroys outgoing animations after their page leaves the document", async () => {

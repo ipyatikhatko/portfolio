@@ -4,6 +4,16 @@ GATE: OPEN 64 (rounds used up)
 
 The production build passes. The design kit gate has 64 unresolved findings and must not be described as a pass. No formal waivers were added. Every finding is reproduced below.
 
+## View Transition follow-up
+
+Native View Transitions now crossfade routes in 220 ms while keeping the header steady. Mobile menu open/close uses interruptible CSS transitions. Same-page anchors, reduced-motion navigation, keyboard actions and unsupported browsers preserve normal navigation. Initial hero motion does not replay on route changes.
+
+- Production build, TypeScript, ESLint, all 17 animation/navigation regression tests and whitespace checks pass.
+- Headless Chrome checks pass for native transitions, achievement scrolling, Back/Forward, mobile menu navigation, Escape focus restoration, reduced motion and unsupported-API fallback, with no browser exceptions.
+- Normal/reduced route captures and mobile menu entrance/exit captures are preserved locally in `.taste-skill/view-transitions/`. An independent motion review found no material fixes within those captured interactions. Captures establish sampled visual continuity; they do not establish runtime frame rate or broad browser coverage.
+- The pinned route adapter has a package patch preventing hash-only and reduced-motion history changes from starting snapshots. Regression tests execute the installed adapter to verify the patch remains applied.
+- The original 64 design-gate findings below remain open; this motion follow-up does not waive them.
+
 ## Implemented design
 
 Kind: service, personal engineering portfolio. Dealt palette: cool-grey-cobalt (#eef0f3 / #0b0c0e / #1f2de6), a cool neutral surface and clear blue action color appropriate to professional engineering content. Dealt pairing: Bricolage Grotesque / Figtree. Dealt hero: word, re-dealt because there is no suitable client photograph. Actual navigation: overview, work, visual CV, contact. Rhythm: open content and alternating neutral/white surfaces, with a cobalt contact band. Solid/outline controls and a wordmark. Word-highlight moment on each page; no shader, scene, stock photography or fabricated project UI.

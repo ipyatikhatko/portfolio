@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/transition-link";
 import { Mail, Github, Download, Send } from "lucide-react";
 import { profile } from "@/lib/profile";
 export function ContactSection() {

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/transition-link";
 import { Mail, Download, Layers3, Braces, Workflow } from "lucide-react";
 import { ContactSection } from "@/components/site-footer";
 import { profile, siteUrl } from "@/lib/profile";

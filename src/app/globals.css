@@ -32,6 +32,8 @@
   --line: #cbd0d8;
   --gutter: clamp(24px, 5.55vw, 80px);
   --header-height: 88px;
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-ui: 180ms;
   color-scheme: light;
 }
 * {
@@ -119,6 +121,7 @@ strong {
   transform: translateY(0);
 }
 .site-header {
+  view-transition-name: site-header;
   height: var(--header-height);
   position: sticky;
   top: 0;
@@ -187,6 +190,7 @@ strong {
   transform: translateY(-1px);
 }
 .menu-toggle {
+  position: relative;
   display: none;
   border: 0;
   background: transparent;
@@ -1062,9 +1066,6 @@ strong {
     display: flex;
   }
   .main-nav {
-    display: none;
-  }
-  .main-nav.is-open {
     display: flex;
     position: absolute;
     top: 71px;
@@ -1076,6 +1077,22 @@ strong {
     padding: 32px 24px;
     background: var(--bg);
     gap: 18px;
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition:
+      opacity 140ms var(--ease-ui),
+      transform 220ms var(--ease-ui),
+      visibility 0s linear 220ms;
+  }
+  .main-nav.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition-delay: 0s;
   }
   .main-nav a {
     font-size: 26px;
@@ -1489,6 +1506,8 @@ strong {
 }
 .job-bullets li[id] {
   scroll-margin-top: 225px;
+  outline: 8px solid transparent;
+  transition: background-color 220ms ease, outline-color 220ms ease;
 }
 .job-bullets li[id]:target {
   background: #e2e6f9;
@@ -1531,3 +1550,47 @@ html:has(:focus-visible) { scroll-behavior: auto; }
 /* Root scroll padding accounts for the header; local margins add the CV navigation. */
 .timeline article, .cv-detail-section, .job-bullets li[id] { scroll-margin-top: 96px; }
 @media(max-width:600px) { .timeline article, .cv-detail-section, .job-bullets li[id] { scroll-margin-top: 80px; } }
+
+/* Keep the persistent navigation steady while route content crossfades. */
+@view-transition { navigation: auto; }
+html:active-view-transition { scroll-behavior: auto; }
+::view-transition-group(*) {
+  animation-duration: 220ms;
+  animation-timing-function: var(--ease-ui);
+}
+::view-transition-old(root) {
+  animation: page-fade-out 220ms var(--ease-ui) both;
+}
+::view-transition-new(root) {
+  animation: page-fade-in 220ms var(--ease-ui) both;
+}
+::view-transition-group(site-header) { animation: none; }
+::view-transition-old(site-header) { animation: none; opacity: 0; }
+::view-transition-new(site-header) { animation: none; opacity: 1; }
+@keyframes page-fade-out { to { opacity: 0; } }
+@keyframes page-fade-in { from { opacity: 0; } }
+
+.menu-icon {
+  position: absolute;
+  transition: opacity var(--duration-ui) ease, transform 220ms var(--ease-ui);
+}
+.menu-icon-close { opacity: 0; transform: rotate(-90deg) scale(0.9); }
+.menu-toggle[aria-expanded="true"] .menu-icon-open {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.9);
+}
+.menu-toggle[aria-expanded="true"] .menu-icon-close { opacity: 1; transform: none; }
+.main-nav a, .highlight-links a, .cv-sidebar a, .footer-links a,
+.text-link, .work-link, .contact-address, .telegram-link {
+  transition: color var(--duration-ui) ease, background-color var(--duration-ui) ease;
+}
+.main-nav a::after, .highlight-links a::after { transition-timing-function: var(--ease-ui); }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation: none !important;
+  }
+  .main-nav, .menu-icon { transition: none !important; }
+  .main-nav { transform: none; }
+}
