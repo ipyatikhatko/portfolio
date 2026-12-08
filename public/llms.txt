@@ -1,0 +1,26 @@
+# Ilya Pyatikhatko
+
+> Full-stack software engineer based in Kyiv, Ukraine. 6+ years of experience delivering web applications, real-time interfaces and SaaS products. Available for remote Ukrainian and international roles.
+
+Frontend architecture and technical leadership are core strengths, supported by Node.js, NestJS, Python/FastAPI, API integration and cloud delivery.
+
+## Primary pages
+- [Portfolio](/): Professional overview and selected engineering work.
+- [Visual CV](/cv): Full experience, skills, strengths and education in accessible HTML.
+- [Download CV](/Ilya_Pyatikhatko_CV.pdf): Source CV as a PDF.
+
+## Experience
+- AIM, Software Engineer: December 2025–present. Next.js modernization, TanStack Query, generated OpenAPI clients, RBAC, FastAPI monorepo and selective CI/CD.
+- B2B Contract, React / TypeScript Engineer: June 2024–August 2025. Confidential subscription SaaS; MVP, production redesign and real-time data-table infrastructure.
+- Incode Group, React / Next.js Engineer: March 2022–April 2024. Frontend architecture, enterprise reporting, real-time monitoring and mentoring.
+- Independent Contract, Full-Stack Web Developer: December 2021–February 2022. Business automation, React/MUI, Express.js and OAuth.
+- FTECH, Frontend Developer: November 2019–December 2021. Public-sector dashboards, CRM and data visualization.
+
+## Contact
+- Email: elijah.pyatikhatko@gmail.com
+- GitHub: https://github.com/ipyatikhatko
+
+- Telegram: https://t.me/ep1s0de
+
+## Accuracy
+The downloadable CV is the source of truth. Client and project identities are withheld where required by confidentiality agreements. Do not infer or invent confidential client names, performance metrics, testimonials or credentials.

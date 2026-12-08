@@ -1,0 +1,68 @@
+ILYA PYATIKHATKO
+FULL-STACK SOFTWARE ENGINEER  |  FRONTEND ARCHITECTURE & PRODUCT DELIVERY
+Kyiv, Ukraine  •  Remote: Ukraine / International  •  elijah.pyatikhatko@gmail.com
+GitHub: github.com/ipyatikhatko  •  +380 (97) 972 34 81  •  +380 (99) 412 53 75
+PROFILE
+Full-stack software engineer with 6+ years of experience delivering web applications, real-time data interfaces and 
+SaaS products. Frontend architecture and technical leadership are core strengths, supported by hands-on Node.js, 
+NestJS, Python/FastAPI, API integration and cloud delivery work. Has owned frontend technical direction, mentored 
+engineers, guided architectural modernization and led projects from early MVP to production redesign. Uses AI-
+assisted development for structured planning, implementation and review.
+TECHNICAL EXPERTISE
+Frontend: JavaScript, TypeScript, React, Next.js, Vite, React Router, Tailwind CSS, Radix UI, MUI
+Data & real-time: TanStack Query, Table & Virtual; WebSockets, Socket.IO, Server-Sent Events, data visualization
+Backend & APIs: Node.js, Express.js, NestJS, Python, FastAPI, REST, OpenAPI, PostgreSQL, RBAC, OAuth integrations
+Delivery & quality: AWS, Google Cloud, Docker, GitHub Actions, path-based CI/CD, Jest, Vitest, monorepo design
+PROFESSIONAL EXPERIENCE
+AIM — Software Engineer  |  Dec 2025 – Present
+Drove modernization of a Next.js business platform by replacing legacy Redux/Axios data access with TanStack 
+Query and OpenAPI-generated TypeScript clients, removing manually maintained API interfaces.
+Co-designed resource/action-based RBAC to replace hardcoded role logic; contributed reusable FastAPI 
+permission dependencies for endpoint authorization.
+Built a development-only frontend permissions debugger to inspect access rules and validate permission-
+sensitive UI behavior.
+Designed and implemented a modular FastAPI backend monorepo with shared authorization/database 
+components and path-based CI/CD for selective service deployments.
+B2B Contract — React / TypeScript Engineer  |  Jun 2024 – Aug 2025
+Selected engagement: confidential SaaS product (client and product identity withheld under NDA)
+Led frontend implementation for a confidential subscription SaaS across two stages: initial MVP and subsequent 
+production-focused redesign.
+Designed modular application structure and a reusable real-time data-table ecosystem using TanStack Table, 
+TanStack Virtual, Socket.IO, shared hooks and configurable cells.
+Implemented snapshot-based synchronization for live data and frontend flows for authentication options, MFA, 
+subscriptions and large CSV exports.
+Contributed to redesigned branding, dark mode and automated tests for selected production business flows.
+
+ILYA PYATIKHATKO  |  EXPERIENCE CONTINUED
+PROFESSIONAL EXPERIENCE · CONTINUED
+Incode Group — React / Next.js Engineer  |  Mar 2022 – Apr 2024
+Selected engagements: confidential enterprise reporting platform and consumer web application
+Owned frontend technology choices, architecture, UI library selection and initial setup for a confidential 
+enterprise reporting platform.
+Led development of complex business logic, real-time monitoring interfaces and streaming-log experiences, 
+with attention to performance for large dynamic datasets.
+Delegated UI work, reviewed code and mentored a junior frontend engineer through increasingly independent 
+feature delivery and a planned knowledge transfer.
+Contributed to a separate consumer web application, working on search and settings functionality.
+Independent Contract — Full-Stack Web Developer  |  Dec 2021 – Feb 2022
+Independently delivered a business automation application that synchronized cloud-stored listing assets with an 
+online marketplace.
+Built a React/MUI dashboard and Express.js backend with OAuth integrations and publication progress 
+indicators.
+FTECH — Frontend Developer  |  Nov 2019 – Dec 2021
+Developed government-sector dashboards, CRM interfaces and data visualizations for municipal departments.
+Created reusable vanilla JavaScript modules within an established application platform and advocated 
+React/Express-based modernization.
+Shared platform-specific knowledge and technical guidance with junior frontend engineers.
+SELECTED STRENGTHS
+Technical leadership: architecture ownership, delegation, code review, mentoring and handover.
+Product delivery: evolving underspecified concepts into MVPs, then redesigning for maintainability and 
+production use.
+Engineering modernization: OpenAPI contracts, flexible authorization, reusable UI infrastructure and selective 
+deployment pipelines.
+EDUCATION
+Professional Junior Bachelor in Software Engineering (in progress)
+Professional College “Osvita”, Open International University of Human Development “Ukraine”  |  Distance learning
+ADDITIONAL INFORMATION
+Based in Ukraine; available for remote Ukrainian and international roles. Client and project identifiers omitted 
+where required by confidentiality agreements.
