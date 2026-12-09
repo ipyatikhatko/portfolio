@@ -349,6 +349,7 @@ html[data-transition=art]::view-transition-old(root), html[data-transition=art]:
   .cv-title-row h1 { font-size: 30pt; }
   .cv-title-row h1 span { font-size: 18pt; }
   .cv-summary { margin-top: 20px; padding-top: 20px; }
+  .cv-summary > p { color: black; }
   .cv-body { display: block; padding: 0; }
   .timeline::before, .timeline::after, .timeline-item::before { display: none; }
   .timeline-item { padding: 0 0 24px; }
