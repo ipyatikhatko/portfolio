@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "@/components/transition-link";
 const highlights = [
   {
     id: "aim",
@@ -74,14 +75,14 @@ export default function CVNavigation() {
         <span className="highlights-label">Jump to a highlight</span>
         <div className="highlight-links">
           {highlights.map((item) => (
-            <a
+            <Link
               key={item.id}
               href={`#${item.target}`}
               aria-current={active === item.id ? "location" : undefined}
             >
               <span>{item.title}</span>
               <span className="highlight-detail">{item.detail}</span>
-            </a>
+            </Link>
           ))}
         </div>
       </div>

@@ -1,6 +1,6 @@
 # Ilya Pyatikhatko
 
-> Full-stack software engineer based in Kyiv, Ukraine. 6+ years of experience delivering web applications, real-time interfaces and SaaS products. Available for remote Ukrainian and international roles.
+> Creative developer and product builder based in Kyiv, Ukraine. Full-stack software engineer. 6+ years of experience delivering web applications, real-time interfaces and SaaS products. Available for remote Ukrainian and international roles.
 
 Frontend architecture and technical leadership are core strengths, supported by Node.js, NestJS, Python/FastAPI, API integration and cloud delivery.
 

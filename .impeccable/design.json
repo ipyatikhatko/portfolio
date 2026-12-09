@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T11:39:26.246382+00:00",
+  "title": "Design System: Ilya Pyatikhatko Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#101012",
+        "tonalRamp": [
+          "oklch(15% 0.005 290)",
+          "oklch(26% 0.006 290)",
+          "oklch(38% 0.008 290)",
+          "oklch(49% 0.009 290)",
+          "oklch(61% 0.01 290)",
+          "oklch(72% 0.009 290)",
+          "oklch(84% 0.006 290)",
+          "oklch(95% 0.003 290)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#18181b",
+        "tonalRamp": [
+          "oklch(15% 0.005 290)",
+          "oklch(26% 0.006 290)",
+          "oklch(38% 0.008 290)",
+          "oklch(49% 0.009 290)",
+          "oklch(61% 0.01 290)",
+          "oklch(72% 0.009 290)",
+          "oklch(84% 0.006 290)",
+          "oklch(95% 0.003 290)"
+        ]
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Raised",
+        "canonical": "#202025",
+        "tonalRamp": [
+          "oklch(15% 0.005 290)",
+          "oklch(26% 0.006 290)",
+          "oklch(38% 0.008 290)",
+          "oklch(49% 0.009 290)",
+          "oklch(61% 0.01 290)",
+          "oklch(72% 0.009 290)",
+          "oklch(84% 0.006 290)",
+          "oklch(95% 0.003 290)"
+        ]
+      },
+      "silver": {
+        "role": "neutral",
+        "displayName": "Silver",
+        "canonical": "#f0eff4",
+        "tonalRamp": [
+          "oklch(15% 0.005 290)",
+          "oklch(26% 0.006 290)",
+          "oklch(38% 0.008 290)",
+          "oklch(49% 0.009 290)",
+          "oklch(61% 0.01 290)",
+          "oklch(72% 0.009 290)",
+          "oklch(84% 0.006 290)",
+          "oklch(95% 0.003 290)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#a5a5b1",
+        "tonalRamp": [
+          "oklch(15% 0.005 290)",
+          "oklch(26% 0.006 290)",
+          "oklch(38% 0.008 290)",
+          "oklch(49% 0.009 290)",
+          "oklch(61% 0.01 290)",
+          "oklch(72% 0.009 290)",
+          "oklch(84% 0.006 290)",
+          "oklch(95% 0.003 290)"
+        ]
+      },
+      "subtle": {
+        "role": "neutral",
+        "displayName": "Subtle",
+        "canonical": "#898994",
+        "tonalRamp": [
+          "oklch(15% 0.005 290)",
+          "oklch(26% 0.006 290)",
+          "oklch(38% 0.008 290)",
+          "oklch(49% 0.009 290)",
+          "oklch(61% 0.01 290)",
+          "oklch(72% 0.009 290)",
+          "oklch(84% 0.006 290)",
+          "oklch(95% 0.003 290)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#303035",
+        "tonalRamp": [
+          "oklch(15% 0.005 290)",
+          "oklch(26% 0.006 290)",
+          "oklch(38% 0.008 290)",
+          "oklch(49% 0.009 290)",
+          "oklch(61% 0.01 290)",
+          "oklch(72% 0.009 290)",
+          "oklch(84% 0.006 290)",
+          "oklch(95% 0.003 290)"
+        ]
+      },
+      "violet": {
+        "role": "primary",
+        "displayName": "Violet",
+        "canonical": "#b9a2ff",
+        "tonalRamp": [
+          "oklch(15% 0.035 300)",
+          "oklch(26% 0.07 300)",
+          "oklch(38% 0.11 300)",
+          "oklch(49% 0.14 300)",
+          "oklch(61% 0.16 300)",
+          "oklch(72% 0.14 300)",
+          "oklch(84% 0.09 300)",
+          "oklch(95% 0.025 300)"
+        ]
+      },
+      "violet-ink": {
+        "role": "primary",
+        "displayName": "Violet Ink",
+        "canonical": "#181222",
+        "tonalRamp": [
+          "oklch(15% 0.035 300)",
+          "oklch(26% 0.07 300)",
+          "oklch(38% 0.11 300)",
+          "oklch(49% 0.14 300)",
+          "oklch(61% 0.16 300)",
+          "oklch(72% 0.14 300)",
+          "oklch(84% 0.09 300)",
+          "oklch(95% 0.025 300)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Fluid hero display; responsive overrides remain in CSS."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Selected work titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Career and product prose."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Actions and controls."
+      },
+      "notation": {
+        "displayName": "Notation",
+        "purpose": "ASCII, indices and technical metadata."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-ui",
+        "value": "cubic-bezier(.22, 1, .36, 1)",
+        "purpose": "Snapshot and compact interaction easing."
+      },
+      {
+        "name": "snapshot",
+        "value": "260ms",
+        "purpose": "Root crossfade and named-object state continuity; header stays steady."
+      },
+      {
+        "name": "control",
+        "value": "180ms",
+        "purpose": "Button and link feedback."
+      },
+      {
+        "name": "layer-control",
+        "value": "160ms",
+        "purpose": "Layer selection feedback."
+      },
+      {
+        "name": "menu-opacity",
+        "value": "140ms",
+        "purpose": "Mobile disclosure fade."
+      },
+      {
+        "name": "menu-translation",
+        "value": "220ms",
+        "purpose": "Mobile disclosure eight-pixel movement."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-desktop",
+        "value": "1100px"
+      },
+      {
+        "name": "tablet",
+        "value": "800px"
+      },
+      {
+        "name": "phone",
+        "value": "600px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary collaboration action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Start a collaboration action; native hover, focus and pressed feedback.",
+      "html": "<a class=\"ds-primary\" href=\"#contact\">Start a collaboration <span aria-hidden=\"true\">↗</span></a>",
+      "css": ".ds-primary{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 19px;border:1px solid transparent;border-radius:5px;font:600 13px/1.5 var(--font-text, Manrope, sans-serif);text-decoration:none;cursor:pointer;transition:background-color 180ms ease,border-color 180ms ease,color 180ms ease,transform 180ms cubic-bezier(.22,1,.36,1);background:var(--ink,#f0eff4);color:var(--bg,#101012)}.ds-primary:hover{background:var(--accent,#b9a2ff);color:var(--accent-ink,#181222)}.ds-primary:focus-visible{outline:2px solid var(--accent,#b9a2ff);outline-offset:5px}.ds-primary:active{transform:scale(.98)}@media(prefers-reduced-motion:reduce){.ds-primary{transition:none}.ds-primary:active{transform:none}}"
+    },
+    {
+      "name": "Outline action",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Read my CV action; native hover, focus and pressed feedback.",
+      "html": "<a class=\"ds-outline\" href=\"#contact\">Read my CV <span aria-hidden=\"true\">↗</span></a>",
+      "css": ".ds-outline{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 19px;border:1px solid transparent;border-radius:5px;font:600 13px/1.5 var(--font-text, Manrope, sans-serif);text-decoration:none;cursor:pointer;transition:background-color 180ms ease,border-color 180ms ease,color 180ms ease,transform 180ms cubic-bezier(.22,1,.36,1);background:transparent;color:var(--ink,#f0eff4);border-color:#4c4c56}.ds-outline:hover{background:var(--raised,#202025);border-color:#777785}.ds-outline:focus-visible{outline:2px solid var(--accent,#b9a2ff);outline-offset:5px}.ds-outline:active{transform:scale(.98)}@media(prefers-reduced-motion:reduce){.ds-outline{transition:none}.ds-outline:active{transform:none}}"
+    },
+    {
+      "name": "Main navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Compact desktop navigation; current route is underlined.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a class=\"ds-brand\" href=\"/\">ilya<span>.p</span></a><div class=\"ds-nav-links\"><a href=\"/\" aria-current=\"page\">Home</a><a href=\"/#work\">Work</a><a href=\"/cv\">CV</a></div></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;min-height:76px;padding:0 22px;background:var(--bg,#101012);border-bottom:1px solid var(--line,#303035);font:400 13px/1.7 var(--font-text, Manrope, sans-serif)}.ds-nav a{display:inline-flex;align-items:center;position:relative;min-height:44px;color:var(--muted,#a5a5b1);text-decoration:none}.ds-nav .ds-brand{color:var(--ink,#f0eff4);font-size:26px;font-weight:650;letter-spacing:-.04em}.ds-brand span{color:var(--accent,#b9a2ff)}.ds-nav-links{display:flex;gap:28px}.ds-nav-links a::after{content:\"\";position:absolute;bottom:6px;left:0;right:0;height:1px;background:var(--accent,#b9a2ff);transform:scaleX(0);transform-origin:left;transition:transform 180ms cubic-bezier(.22,1,.36,1)}.ds-nav a:hover,.ds-nav a[aria-current]{color:var(--ink,#f0eff4)}.ds-nav-links a:hover::after,.ds-nav-links a[aria-current]::after{transform:scaleX(1)}.ds-nav a:focus-visible{outline:2px solid var(--accent,#b9a2ff);outline-offset:5px}.ds-nav a:active{color:var(--accent,#b9a2ff)}@media(prefers-reduced-motion:reduce){.ds-nav-links a::after{transition:none}}"
+    },
+    {
+      "name": "Technology tags",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Passive labels from work rows; intentionally have no interactive states.",
+      "html": "<ul class=\"ds-tags\" aria-label=\"Technologies\"><li>Next.js</li><li>OpenAPI</li><li>FastAPI</li></ul>",
+      "css": ".ds-tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0;font:400 11px/1.65 var(--font-text, Manrope, sans-serif)}.ds-tags li{background:#1d1d22;color:#bcbac8;border:1px solid #33333b;border-radius:3px;padding:3px 8px}"
+    },
+    {
+      "name": "Work entry",
+      "kind": "custom",
+      "refersTo": "work-entry",
+      "description": "Open career row with a schematic link and factual work summary.",
+      "html": "<article class=\"ds-work\"><a class=\"ds-object\" href=\"/cv#aim\" aria-label=\"Read experience at AIM\"><pre aria-hidden=\"true\">[ UI ]\n   |\n[ API ]--[ AUTH ]</pre></a><div><p class=\"ds-meta\">AIM · 2025 — Present</p><h3><a href=\"/cv#aim\">From legacy to something better.</a></h3><p>Replaced legacy data access with typed API contracts.</p></div></article>",
+      "css": ".ds-work{display:grid;grid-template-columns:140px minmax(0,1fr);gap:24px;padding:34px 0;border-block:1px solid var(--line,#303035);color:var(--ink,#f0eff4);background:#141416;font:400 14px/1.85 var(--font-text, Manrope, sans-serif)}.ds-object{display:grid;place-items:center;min-height:120px;background:#1c1c21;border:1px solid #34343d;border-radius:3px;transition:background-color 220ms ease,border-color 220ms ease}.ds-object pre{margin:0;color:#b9b0cd;font:10px/2 var(--font-mono,\"JetBrains Mono\",monospace)}.ds-object:hover{background:#25222f;border-color:#60537c}.ds-work p{margin:0;color:var(--muted,#a5a5b1)}.ds-work .ds-meta{font-size:11px;color:var(--subtle,#898994)}.ds-work h3{margin:8px 0 14px;font-size:24px;font-weight:500;line-height:1.2;letter-spacing:-.03em}.ds-work a{color:inherit;text-decoration:none}.ds-work h3 a:hover,.ds-work a:active{color:var(--accent,#b9a2ff)}.ds-work a:focus-visible{outline:2px solid var(--accent,#b9a2ff);outline-offset:5px}@media(max-width:420px){.ds-work{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.ds-object{transition:none}}"
+    },
+    {
+      "name": "ASCII assembly",
+      "kind": "custom",
+      "refersTo": "ascii-assembly",
+      "description": "Static preview generated by the implemented slab projection; the live site provides canvas playback and layer changes.",
+      "html": "<figure class=\"ds-assembly\"><figcaption>Form follows function. <span>ASCII / 3D</span></figcaption><pre role=\"img\" aria-label=\"An exploded three-layer structure representing interface, system and delivery.\">                                                            \n                                                            \n                    ++xx++                                  \n                  ++xxxxxxxxxx++                            \n                ++xxxxxxxxxxxxxxxxx+++                      \n              ++xxxxxxxxxxxxxxxxxxxxxxxxx++                 \n            ++XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX++            \n          +++XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX+++         \n          +++++++++XXXXXXXXXXXXXXXXXXXXXXXXXXX+++++         \n            +++++++++++++XXXXXXXXXXXXXXXXXXX+++++           \n                 +++++++++++++XXXXXXXXXXXX+++++             \n               +xxxxxxx++++++++++++$$$$++++++               \n             +xxxxxxxxxxxxxxx++++++++++++++x+++             \n           +xxxxxxxxxxxxxxxxxxxxxx+++++++xxxxxxxx++         \n          +++++++XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX++++         \n          ++++++++++++XXXXXXXXXXXXXXXXXXXXXXX+++++          \n               +++++++++++++XXXXXXXXXXXXXXX+++++            \n                +xxxx+++++++++++++XXXXXXX+++++              \n              +xxxxxxxxxxx++++++++++++++++++                \n           ++xxxxxxxxxxxxxxxxxxx++++++++++xxxxx+++          \n          +++++xxxxxxxxxxxxxxxxxxxxxxx++xxxxxxx++++         \n          ++++++++++xxxxxxxxxxxxxxxxxxxxxxxxx++++++         \n             +++++++++++++xxxxxxxxxxxxxxxxx++++++           \n                   ++++++++++++XXXXXXXXXX++++++             \n                         ++++++++++++XX++++++               \n                              +++++++++++++                 \n                                    +++++                   \n                                                            </pre><p>02 / System <span>The thinking underneath.</span></p></figure>",
+      "css": ".ds-assembly{margin:0;padding:12px;background:var(--bg,#101012);color:var(--accent,#b9a2ff)}.ds-assembly figcaption{display:flex;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line,#303035);color:var(--subtle,#898994);font:9px/1.5 var(--font-mono,\"JetBrains Mono\",monospace)}.ds-assembly pre{margin:18px 0;overflow:auto;font:7px/1.3 var(--font-mono,\"JetBrains Mono\",monospace)}.ds-assembly p{margin:0;font:10px/1.5 var(--font-mono,\"JetBrains Mono\",monospace)}.ds-assembly p span{display:block;margin-top:4px;color:var(--muted,#a5a5b1);font:12px/1.7 var(--font-text,Manrope,sans-serif)}"
+    },
+    {
+      "name": "Layer controls",
+      "kind": "custom",
+      "refersTo": "layer-control",
+      "description": "Native button states for the live assembly; preview buttons are static specimens.",
+      "html": "<div class=\"ds-layers\" role=\"group\" aria-label=\"Assembly layer control specimens\"><button type=\"button\" aria-pressed=\"false\">Interface</button><button type=\"button\" aria-pressed=\"true\">System</button><button type=\"button\" aria-pressed=\"false\">Delivery</button><button class=\"ds-pause\" type=\"button\" aria-pressed=\"false\" aria-label=\"Pause artwork\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M8 5v14M16 5v14\"/></svg></button></div>",
+      "css": ".ds-layers{display:flex;flex-wrap:wrap;gap:4px;padding:12px 0;border-top:1px solid var(--line,#303035);background:var(--bg,#101012)}.ds-layers button{min-height:44px;padding:8px 12px;border:1px solid transparent;border-radius:4px;background:transparent;color:var(--muted,#a5a5b1);font:11px/1.5 var(--font-mono,\"JetBrains Mono\",monospace);cursor:pointer;transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease}.ds-layers button:hover{color:var(--ink,#f0eff4);background:var(--surface,#18181b)}.ds-layers button[aria-pressed=true]{border-color:#4d405e;background:#25212f;color:var(--accent,#b9a2ff)}.ds-layers button:focus-visible{outline:2px solid var(--accent,#b9a2ff);outline-offset:5px}.ds-layers .ds-pause{display:inline-flex;align-items:center;justify-content:center;width:44px;padding:8px;border-color:var(--line,#303035);margin-left:auto}@media(prefers-reduced-motion:reduce){.ds-layers button{transition:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Phase / Shift",
+    "overview": "A modern Y2K and experimental industrial portfolio for a creative developer and product builder. Graphite fields, silver typography and precise violet signals frame expressive code without interrupting career reading. Manrope gives the work a human voice; monospaced notation makes structure visible.\n\nThe signature is a real projected ASCII assembly: interface, system and delivery become three inspectable layers. Motion connects destinations and states through browser snapshots. The primary invitation is “Start a collaboration”; supported career facts, confidentiality and real contact details remain authoritative.",
+    "keyCharacteristics": [
+      "Continuous graphite surfaces, silver type and controlled violet signals.",
+      "Open work rows, compact controls and meaningful technical diagrams.",
+      "Explorable ASCII geometry with readable, optional motion."
+    ],
+    "rules": [
+      {
+        "name": "The Signal Rule",
+        "body": "Reserve violet for meaning and interaction; graphite and silver carry the page.",
+        "section": "colors"
+      },
+      {
+        "name": "The Reading Rule",
+        "body": "Keep career prose in Manrope and reserve monospaced density for structure and metadata.",
+        "section": "typography"
+      },
+      {
+        "name": "The Continuity Rule",
+        "body": "Use one 260ms snapshot transition for a destination or artwork update, with `cubic-bezier(.22, 1, .36, 1)` easing. Reduced motion removes snapshots and spatial animation while preserving the destination and state change.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do preserve shared edges, clear reading widths and visible violet focus.",
+      "Do make ASCII and motion explain interface, system and delivery.",
+      "Do preserve truthful career content, confidentiality, native link gestures and CV print access.",
+      "Do keep the collaboration invitation primary and destinations keyboard reachable."
+    ],
+    "donts": [
+      "Don't restore the previous corporate/editorial colors or font pairing.",
+      "Don't substitute generic cards or fabricated product screenshots for supported work.",
+      "Don't make animation necessary to understand the portfolio or reach a destination."
+    ]
+  }
+}
