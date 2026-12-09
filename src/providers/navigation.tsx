@@ -44,7 +44,7 @@ function Router({ children }: { children: ReactNode }) {
         return;
       }
       const sameDocument = url.pathname === window.location.pathname && url.search === window.location.search;
-      if (sameDocument && navigateToAnchor(url, options.replace)) return;
+      if (sameDocument && options.scroll !== false && navigateToAnchor(url, options.replace)) return;
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const implementation = !document.startViewTransition || reduced ? nativeRouter : router;
       const navigate = options.replace ? implementation.replace : implementation.push;

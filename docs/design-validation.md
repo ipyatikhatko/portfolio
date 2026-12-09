@@ -10,7 +10,7 @@ The assembly is code-rendered geometry, not an invented product screenshot. Its 
 
 ## Verification
 
-- 26 focused tests pass: animation lifecycle, native-link behavior, package history patch, anchor snapshots, saved viewport restoration, reduced-motion/API fallbacks and interruption/focus guards.
+- 31 focused tests pass: animation lifecycle, native-link behavior, package history patch, anchor snapshots, saved viewport restoration, reduced-motion/API fallbacks and interruption/focus guards.
 - Production build, TypeScript, ESLint and whitespace checks pass.
 - Headless Chrome end-to-end checks pass for page snapshots, collaboration anchors, same-page history and saved scroll positions, ASCII state changes and pause, CV achievement focus, cross-route deep links, mobile navigation, Escape focus and reduced-motion/unsupported-API navigation. No browser exceptions were recorded.
 - First-viewport checks at 1440×900 and 390×844 confirm the thesis is visible, the collaboration action is wholly inside the viewport and answers a click, and no excessive empty stretches occur.
