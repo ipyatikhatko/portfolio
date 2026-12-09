@@ -9,14 +9,14 @@ export function ContactSection() {
       aria-labelledby="contact-title"
     >
       <div className="wrap contact-layout">
-        <h2 id="contact-title">Good software starts with a conversation.</h2>
+        <h2 id="contact-title">Have a strange idea?<br /><span>Let’s build it.</span></h2>
         <div className="contact-copy">
           <p>
-            Hiring an engineer or building a product? Tell me about the team,
-            the challenge, and where you want to take it.
+            A new product, a tricky interface, a system that needs a fresh pair
+            of eyes. Tell me what you’re thinking.
           </p>
           <a className="btn btn-primary" href={`mailto:${profile.email}`}>
-            <Mail size={18} /> Contact Ilya
+            <Mail size={18} /> Start a conversation
           </a>
           <a
             className="telegram-link"
@@ -41,7 +41,7 @@ export default function SiteFooter() {
       <div className="wrap footer-inner">
         <Link href="/" className="footer-name">
           Ilya Pyatikhatko
-          <span>Full-stack software engineer · Kyiv, Ukraine</span>
+          <span>Creative developer & product builder · Kyiv, Ukraine</span>
         </Link>
         <div className="footer-links">
           <a href={profile.telegram} target="_blank" rel="noopener noreferrer">

@@ -1,202 +1,87 @@
 import type { Metadata } from "next";
 import Link from "@/components/transition-link";
-import { Mail, Download, Layers3, Braces, Workflow } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import AsciiSculpture from "@/components/ascii-sculpture";
 import { ContactSection } from "@/components/site-footer";
-import { profile, siteUrl } from "@/lib/profile";
+import { siteUrl } from "@/lib/profile";
 export const metadata: Metadata = {
   ...(siteUrl ? { alternates: { canonical: "/" } } : {}),
 };
 const work = [
   {
-    title: "A business platform, modernized.",
+    title: "From legacy to something better.",
     company: "AIM",
     period: "2025 — Present",
     text: "Replaced legacy data access with typed API contracts. Co-designed flexible authorization and built shared backend infrastructure.",
     tags: ["Next.js", "OpenAPI", "FastAPI", "RBAC"],
     href: "/cv#aim",
-    icon: Braces,
+    diagram: "[ UI ]\n   |\n[ API ]--[ AUTH ]",
   },
   {
-    title: "Real-time SaaS, from MVP onward.",
+    title: "Making room for real-time.",
     company: "Confidential SaaS · B2B contract",
     period: "2024 — 2025",
     text: "Led frontend implementation through MVP and redesign. Built a reusable ecosystem for live, virtualized data tables.",
     tags: ["React", "TypeScript", "TanStack", "Socket.IO"],
     href: "/cv#b2b",
-    icon: Layers3,
+    diagram: "  DATA\n   |\n[ LIVE ] -> [ UI ]",
   },
   {
-    title: "Frontend ownership, beyond the code.",
+    title: "A frontend, built to grow.",
     company: "Incode Group",
     period: "2022 — 2024",
     text: "Set technical direction for an enterprise reporting platform, delivered streaming interfaces, and mentored a junior engineer.",
     tags: ["Architecture", "Real-time data", "Mentoring"],
     href: "/cv#incode",
-    icon: Workflow,
+    diagram: "[ SYSTEM ]\n |   |   |\nUI  DATA  TEAM",
   },
 ];
 export default function Home() {
   return (
-    <main id="main" tabIndex={-1}>
-      <section className="hero" data-enter aria-labelledby="hero-title">
-        <div className="wrap hero-wrap">
-          <h1 id="hero-title">
-            Full-stack engineer.
-            <br />
-            <span>Product-minded.</span>
-          </h1>
-          <div className="hero-bottom">
-            <div className="hero-intro">
-              <p>
-                I’m Ilya. I build web applications from frontend architecture to
-                production delivery. <strong>6+ years</strong> turning complex
-                requirements into software people can use.
-              </p>
-              <div className="hero-actions">
-                <a className="btn btn-primary" href={`mailto:${profile.email}`}>
-                  <Mail size={18} /> Contact Ilya
-                </a>
-                <Link className="btn btn-outline" href="/cv">
-                  Read my CV
-                </Link>
-              </div>
+    <main id="main" tabIndex={-1} className="home-page">
+      <section className="hero studio-hero" aria-labelledby="hero-title">
+        <div className="wrap studio-stage">
+          <div className="studio-intro">
+            <h1 id="hero-title">Creative code.<br /><span>Real products.</span></h1>
+            <p>I’m Ilya, a developer and product builder in Kyiv. I connect expressive interfaces with the systems that make them work.</p>
+            <div className="hero-actions">
+              <Link className="btn btn-primary" href="#contact">Start a collaboration <ArrowUpRight size={17} /></Link>
+              <Link className="text-link" href="#work">Explore the work <ArrowDown size={15} /></Link>
             </div>
-            <dl className="hero-facts">
-              <div>
-                <dt>Focus</dt>
-                <dd>Architecture & product delivery</dd>
-              </div>
-              <div>
-                <dt>Core stack</dt>
-                <dd>React · TypeScript · Next.js</dd>
-              </div>
-              <div>
-                <dt>Based in</dt>
-                <dd>Kyiv, Ukraine</dd>
-              </div>
-              <div>
-                <dt>Working across</dt>
-                <dd>Ukraine & international teams</dd>
-              </div>
-            </dl>
+            <div className="studio-byline"><span>Ilya Pyatikhatko</span><span>Independent thinking. Full-stack building.</span></div>
           </div>
-          <div className="hero-footnote">
-            <span>Frontend depth. Full-stack perspective.</span>
-            <a href="#work">
-              See selected work <span aria-hidden="true">↓</span>
-            </a>
-          </div>
+          <AsciiSculpture />
+          <div className="stage-foot"><span>Interfaces / systems / everything in between</span><Link href="#work">Scroll to explore <ArrowDown size={13} /></Link></div>
         </div>
       </section>
       <section className="work-section" id="work" aria-labelledby="work-title">
         <div className="wrap">
-          <div className="section-heading">
-            <h2 id="work-title">Selected engineering work.</h2>
-            <p>
-              Real systems. Different challenges.
-              <br />A consistent sense of ownership.
-            </p>
-          </div>
+          <div className="section-heading"><h2 id="work-title">Built with intent<span className="punctuation">.</span></h2><p>Selected engineering work.<br />Real problems, considered solutions.</p></div>
           <div className="work-list">
-            {work.map(
-              ({ title, company, period, text, tags, href, icon: Icon }) => (
-                <article className="work-row" key={company}>
-                  <div className="work-meta">
-                    <span className="work-symbol">
-                      <Icon size={26} strokeWidth={1.4} />
-                    </span>
-                    <h3>{company}</h3>
-                    <span>{period}</span>
-                  </div>
-                  <div className="work-content">
-                    <h4>
-                      <Link href={href}>{title}</Link>
-                    </h4>
-                    <p>{text}</p>
-                    <ul
-                      className="tags"
-                      aria-label="Technologies and strengths"
-                    >
-                      {tags.map((tag) => (
-                        <li key={tag}>{tag}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <Link className="work-link" href={href}>
-                    Read experience
-                    <span className="sr-only"> at {company}</span>
-                  </Link>
-                </article>
-              ),
-            )}
+            {work.map(({ title, company, period, text, tags, href, diagram }) => (
+              <article className="work-row" key={company}>
+                <Link className="work-object" href={href} aria-label={`Read experience at ${company}`}>
+                  <pre className="work-ascii" aria-hidden="true">{diagram}</pre>
+                  <ArrowUpRight className="work-arrow" size={21} />
+                </Link>
+                <div className="work-meta"><h3>{company}</h3><span>{period}</span></div>
+                <div className="work-content"><h4><Link href={href}>{title}</Link></h4><p>{text}</p><ul className="tags" aria-label="Technologies and strengths">{tags.map(tag => <li key={tag}>{tag}</li>)}</ul></div>
+                <Link className="work-link" href={href}>Read the story <ArrowUpRight size={15} /><span className="sr-only"> at {company}</span></Link>
+              </article>
+            ))}
           </div>
-          <p className="confidential-note">
-            Client and product identities are withheld where required by
-            confidentiality agreements.
-          </p>
+          <p className="confidential-note">Some names stay confidential. The thinking is mine to share.</p>
         </div>
       </section>
-      <section
-        className="perspective-section"
-        data-moment="word-highlight"
-        aria-labelledby="perspective-title"
-      >
-        <div className="wrap">
-          <h2 id="perspective-title">
-            Engineering with the whole product in mind.
-          </h2>
-          <p className="mo-wh__text">
-            I connect <strong>frontend architecture</strong>, backend systems
-            and delivery. From the first working MVP to a production redesign, I
-            take responsibility for how the pieces fit together.
-          </p>
-          <div className="perspective-bottom">
-            <p>
-              Architecture ownership. Code review. Mentoring. Knowledge
-              transfer.
-            </p>
-            <Link className="btn btn-outline" href="/cv#strengths">
-              Read my approach
-            </Link>
-          </div>
+      <section className="perspective-section" id="approach" aria-labelledby="perspective-title">
+        <div className="wrap perspective-layout">
+          <h2 id="perspective-title">A builder’s curiosity.<br /><span>An engineer’s care.</span></h2>
+          <div className="perspective-copy"><p>I like the space between a good idea and a working product. The part where design, architecture and a little experimentation have to find common ground.</p><p>Frontend is my core. Backend, APIs and delivery let me follow an idea all the way through.</p><Link className="text-link" href="/cv#strengths">More about how I work <ArrowUpRight size={16} /></Link></div>
+          <div className="practice-rail"><div><span>01 / Feel</span><p>Interfaces that make sense.</p></div><div><span>02 / Structure</span><p>Systems with room to grow.</p></div><div><span>03 / Follow-through</span><p>From the first build to production.</p></div></div>
         </div>
       </section>
       <section className="expertise-section" aria-labelledby="expertise-title">
-        <div className="wrap expertise-layout">
-          <div>
-            <h2 id="expertise-title">
-              Depth where it matters.
-              <br />
-              Range where it helps.
-            </h2>
-            <p>
-              Frontend is my core strength. Backend, APIs and cloud delivery let
-              me carry a feature across the full system.
-            </p>
-            <a className="text-link" href={profile.pdf} download>
-              <Download size={18} /> Download CV{" "}
-              <span className="file-label">PDF</span>
-            </a>
-          </div>
-          <div className="skill-rows">
-            <div>
-              <h3>Interfaces & architecture</h3>
-              <p>React · Next.js · TypeScript · Tailwind CSS</p>
-            </div>
-            <div>
-              <h3>Data & real-time</h3>
-              <p>TanStack · WebSockets · Socket.IO · SSE</p>
-            </div>
-            <div>
-              <h3>Backend & integration</h3>
-              <p>Node.js · NestJS · FastAPI · PostgreSQL</p>
-            </div>
-            <div>
-              <h3>Delivery & quality</h3>
-              <p>AWS · Docker · GitHub Actions · Vitest</p>
-            </div>
-          </div>
-        </div>
+        <div className="wrap expertise-layout"><div><h2 id="expertise-title">The tools change.<br />The craft stays.</h2><p>6+ years building web applications, real-time interfaces and SaaS products.</p><Link className="text-link" href="/cv">Experience & full toolkit <ArrowUpRight size={16} /></Link></div><div className="skill-rows"><div><h3>Interfaces</h3><p>React · Next.js · TypeScript · Tailwind CSS</p></div><div><h3>Live systems</h3><p>TanStack · WebSockets · Socket.IO · SSE</p></div><div><h3>Under the surface</h3><p>Node.js · FastAPI · PostgreSQL · OpenAPI</p></div><div><h3>Out in the world</h3><p>AWS · Docker · GitHub Actions · Vitest</p></div></div></div>
       </section>
       <ContactSection />
     </main>

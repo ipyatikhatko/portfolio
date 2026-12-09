@@ -4,6 +4,7 @@ import { profile, experience, expertise, siteUrl } from "@/lib/profile";
 import CVNavigation from "@/components/cv-navigation";
 import HighlightedText from "@/components/highlighted-text";
 import { ContactSection } from "@/components/site-footer";
+import Link from "@/components/transition-link";
 export const metadata: Metadata = {
   title: "CV — Experience, Skills & Technical Leadership",
   description:
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
     title: "Ilya Pyatikhatko — Curriculum Vitae",
     description:
       "6+ years of full-stack engineering, frontend architecture and technical leadership.",
-    images: ["/share.png"],
+    images: ["/opengraph-image"],
   },
 };
 export default function CVPage() {
@@ -82,12 +83,12 @@ export default function CVPage() {
           <p>From frontend foundations to full-stack ownership.</p>
           <nav aria-label="Experience timeline">
             {experience.map((job) => (
-              <a href={`#${job.id}`} key={job.id}>
+              <Link href={`#${job.id}`} key={job.id}>
                 <span>{job.company}</span>
                 <span>
                   {job.start} — {job.end}
                 </span>
-              </a>
+              </Link>
             ))}
           </nav>
           <a className="text-link" href={profile.pdf} download>
@@ -171,7 +172,6 @@ export default function CVPage() {
             id="strengths"
             data-cv-section
             className="cv-detail-section"
-            data-moment="word-highlight"
             aria-labelledby="strengths-title"
           >
             <h2 id="strengths-title">Engineering strengths</h2>

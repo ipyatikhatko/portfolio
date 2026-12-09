@@ -3,7 +3,6 @@ import Link from "@/components/transition-link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { profile } from "@/lib/profile";
 export default function Navbar() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
@@ -77,21 +76,22 @@ export default function Navbar() {
             aria-current={path === "/" ? "page" : undefined}
             onClick={() => setOpen(false)}
           >
-            Overview
+            Home
           </Link>
           <Link href="/#work" onClick={() => setOpen(false)}>
-            Selected work
+            Work
           </Link>
+          <Link href="/#approach" onClick={() => setOpen(false)}>Approach</Link>
           <Link
             href="/cv"
             aria-current={path === "/cv" ? "page" : undefined}
             onClick={() => setOpen(false)}
           >
-            Visual CV
+            CV
           </Link>
-          <a className="btn btn-primary nav-contact" href={`mailto:${profile.email}`}>
-            Contact Ilya
-          </a>
+          <Link className="btn btn-primary nav-contact" href="/#contact" onClick={() => setOpen(false)}>
+            Let’s talk <span aria-hidden="true">↗</span>
+          </Link>
         </nav>
       </div>
     </header>

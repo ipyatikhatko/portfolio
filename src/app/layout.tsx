@@ -1,30 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Figtree } from "next/font/google";
-import "../../public/assets/motion/motion.css";
+import { Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/navbar";
 import SiteFooter from "@/components/site-footer";
-import PageMotion from "@/components/page-motion";
 import { profile, siteUrl } from "@/lib/profile";
-import { ViewTransitions } from "next-view-transitions";
-const display = Bricolage_Grotesque({
+import { NavigationProvider } from "@/providers/navigation";
+const display = Manrope({
   subsets: ["latin"],
-  variable: "--font-bricolage",
+  variable: "--font-sans",
   display: "swap",
 });
-const text = Figtree({
+const text = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-figtree",
+  variable: "--font-mono",
   display: "swap",
 });
 export const metadata: Metadata = {
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   title: {
-    default: "Ilya Pyatikhatko — Full-stack Software Engineer",
+    default: "Ilya Pyatikhatko — Creative Developer & Product Builder",
     template: "%s | Ilya Pyatikhatko",
   },
   description:
-    "Full-stack software engineer in Kyiv with 6+ years of experience. Frontend architecture, React, Next.js, real-time SaaS, technical leadership, and product delivery.",
+    "Creative developer and product builder in Kyiv. Expressive interfaces, real-time systems and full-stack delivery, backed by 6+ years of engineering experience.",
   authors: [{ name: profile.name }],
   creator: profile.name,
   icons: { icon: "/icon.svg" },
@@ -32,28 +30,28 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: profile.name,
-    title: "Ilya Pyatikhatko — Full-stack Software Engineer",
+    title: "Ilya Pyatikhatko — Creative Developer & Product Builder",
     description:
-      "Frontend architecture. Full-stack delivery. 6+ years building web applications and SaaS products.",
+      "Creative code. Real products. Interfaces, systems and everything in between.",
     images: [
       {
-        url: "/share.png",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Ilya Pyatikhatko — Full-stack software engineer",
+        alt: "Ilya Pyatikhatko — Creative developer and product builder",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ilya Pyatikhatko — Full-stack Software Engineer",
-    description: "Frontend architecture and full-stack product delivery.",
-    images: ["/share.png"],
+    title: "Ilya Pyatikhatko — Creative Developer & Product Builder",
+    description: "Creative code. Real products.",
+    images: ["/opengraph-image"],
   },
   robots: { index: true, follow: true },
   other: { "page-type": "service", "site-kind": "other" },
 };
-export const viewport: Viewport = { themeColor: "#eef0f3" };
+export const viewport: Viewport = { themeColor: "#101012" };
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -78,7 +76,7 @@ export default function RootLayout({
     ],
   };
   return (
-    <ViewTransitions>
+    <NavigationProvider>
       <html
         lang="en"
         suppressHydrationWarning
@@ -87,18 +85,13 @@ export default function RootLayout({
         data-buttons="solid"
         className={`${display.variable} ${text.variable}`}
       >
-        <head>
-          <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)" }} />
-        </head>
         <body>
-          {/* service; cool-grey-cobalt; Bricolage Grotesque/Figtree; word hero; space rhythm; word-highlight moment. */}
           <a className="skip-link" href="#main">
             Skip to content
           </a>
           <Navbar />
           {children}
           <SiteFooter />
-          <PageMotion />
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
@@ -107,6 +100,6 @@ export default function RootLayout({
           />
         </body>
       </html>
-    </ViewTransitions>
+    </NavigationProvider>
   );
 }

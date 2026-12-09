@@ -18,8 +18,7 @@ function click({ href = "/cv", reduced = false, supported = true, props = {}, ev
   const calls = [];
   const exports = {};
   const router = {
-    push: (...args) => calls.push(["push", ...args]),
-    replace: (...args) => calls.push(["replace", ...args]),
+    navigate: (...args) => calls.push(args),
   };
   vm.runInNewContext(compiled, {
     exports, URL,
@@ -31,7 +30,7 @@ function click({ href = "/cv", reduced = false, supported = true, props = {}, ev
     require(id) {
       if (id === "react/jsx-runtime") return { jsx: (_, props) => props };
       if (id === "next/link") return { default() {} };
-      if (id === "next-view-transitions") return { useTransitionRouter: () => router };
+      if (id === "@/providers/navigation") return { useSiteRouter: () => router };
       throw new Error(id);
     },
   });
@@ -49,22 +48,31 @@ function click({ href = "/cv", reduced = false, supported = true, props = {}, ev
 test("transitions cross-route links and preserves anchor destinations", () => {
   const result = click({ href: "/cv#mentoring" });
   assert.equal(result.prevented, true);
-  assert.equal(JSON.stringify(result.calls), JSON.stringify([["push", "/cv#mentoring", { scroll: true }]]));
+  assert.equal(JSON.stringify(result.calls), JSON.stringify([["https://portfolio.test/cv#mentoring", {}]]));
 });
 test("preserves replace and scroll options", () => {
   assert.equal(JSON.stringify(click({ props: { replace: true, scroll: false } }).calls),
-    JSON.stringify([["replace", "/cv", { scroll: false }]]));
+    JSON.stringify([["https://portfolio.test/cv", { replace: true, scroll: false }]]));
 });
 for (const [name, options] of [
-  ["same-page anchors", { href: "/#work" }],
   ["external destinations", { href: "https://other.test/cv" }],
   ["modified clicks", { event: { metaKey: true } }],
-  ["keyboard navigation", { event: { detail: 0 } }],
-  ["reduced motion", { reduced: true }],
-  ["unsupported browsers", { supported: false }],
   ["cancelled handlers", { props: { onClick: (event) => event.preventDefault() } }],
 ]) {
   test(`leaves ${name} to Next.js and the browser`, () => {
     assert.deepEqual(click(options).calls, []);
+  });
+}
+
+for (const [name, options] of [
+  ["same-page anchors", { href: "/#work" }],
+  ["keyboard navigation", { event: { detail: 0 } }],
+  ["reduced motion", { reduced: true }],
+  ["unsupported browsers", { supported: false }],
+]) {
+  test(`delegates ${name} to the shared router`, () => {
+    const result = click(options);
+    assert.equal(result.calls.length, 1);
+    assert.equal(result.prevented, true);
   });
 }
